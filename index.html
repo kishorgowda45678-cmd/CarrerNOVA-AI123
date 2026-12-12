@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>CarrerNova AI | Find Your Next Opportunity</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" data-page="home">
+    CarrerNova <span>AI</span>
+  </a>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <button data-page="home">Home</button>
+    <button data-page="jobs">Explore Jobs</button>
+    <button data-page="companies">Companies</button>
+    <button data-page="resume">Resume AI</button>
+    <button data-page="chat">AI Career Chat</button>
+  </nav>
+
+  <div class="nav-auth">
+    <div id="guestActions" class="guest-actions">
+      <button class="outline" data-page="auth" data-mode="login">Login</button>
+      <button class="primary small" data-page="auth" data-mode="register">Register</button>
+    </div>
+
+    <div id="userMenu" class="user-menu hidden">
+      <button id="profileToggle" class="profile-toggle"
+        type="button" aria-expanded="false" aria-controls="profileDropdown">
+        <span id="profileAvatar" class="avatar">U</span>
+        <span class="profile-summary">
+          <strong id="navUserName">User</strong>
+          <small id="navUserRole">Applicant</small>
+        </span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <div id="profileDropdown" class="profile-dropdown hidden">
+        <div class="dropdown-identity">
+          <strong id="dropdownUserName">User</strong>
+          <span id="dropdownUserEmail">user@example.com</span>
+          <span id="dropdownUserRole" class="role-chip">Applicant</span>
+        </div>
+
+        <button type="button" data-page="profile">My Profile</button>
+        <button type="button" data-page="resume" id="myResumeLink">
+          Resume Analyzer
+        </button>
+        <button type="button" data-page="saved" id="mySavedJobsLink">
+          Saved Jobs
+        </button>
+        <button type="button" data-page="applications" id="myApplicationsLink">
+          My Applications
+        </button>
+        <button type="button" data-page="employer" id="employerDashboardLink" class="hidden">
+          Employer Dashboard
+        </button>
+        <button type="button" data-page="settings">Account Settings</button>
+        <button type="button" id="logoutBtn" class="logout-item">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="mobileMenuToggle" class="mobile-menu-toggle"
+    type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+</header>
+
+<div id="mobileNav" class="mobile-nav hidden">
+  <button data-page="home">Home</button>
+  <button data-page="jobs">Explore Jobs</button>
+  <button data-page="companies">Companies</button>
+  <button data-page="resume">Resume AI</button>
+  <button data-page="chat">AI Career Chat</button>
+
+  <div id="mobileGuestActions">
+    <button data-page="auth" data-mode="login">Login</button>
+    <button data-page="auth" data-mode="register">Register</button>
+  </div>
+</div>
+
+<main id="home" class="page active">
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="/videos/hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-overlay"></div>
+  </div>
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</p>
+
+      <h1>Find your next<br><span>opportunity.</span></h1>
+
+      <p class="lead">
+        Discover jobs, explore employers and get AI-powered guidance
+        for your career journey.
+      </p>
+
+      <div class="searchline">
+        <input id="homeQuery" aria-label="Job title, company or skill"
+          placeholder="Job title, company or skill">
+        <input id="homeLocation" aria-label="City" placeholder="City">
+        <button class="primary" id="homeSearchBtn">Search jobs</button>
+      </div>
+
+      <div class="quick-links">
+        <span>Popular:</span>
+        Java Developer · Python Developer · Frontend Developer · Cloud Engineer
+      </div>
+    </div>
+
+    <!-- Right-side career support panel -->
+    <div class="hero-visual">
+      <div class="hero-panel">
+        <div class="panel-label">CAREER SUPPORT</div>
+        <div class="score-ring">
+          <strong>AI</strong>
+          <small>assistant</small>
+        </div>
+        <h3>Make your next move count</h3>
+        <p>
+          Ask career questions, prepare for interviews and explore
+          opportunities with your AI career assistant.
+        </p>
+        <button class="primary full" data-page="chat">Chat with AI</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap">
+    <div><b id="statJobs">0</b><span>Job opportunities</span></div>
+    <div><b id="statCompanies">0</b><span>Companies on directory page</span></div>
+    <div><b>AI</b><span>Career assistance</span></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">LATEST OPPORTUNITIES</p>
+        <h2>Featured jobs</h2>
+      </div>
+      <button class="text-btn" data-page="jobs">View all jobs →</button>
+    </div>
+
+    <div id="featuredJobs" class="job-grid"></div>
+  </section>
+
+  <section class="wrap cta">
+    <div>
+      <p class="eyebrow">AI CAREER ASSISTANT</p>
+      <h2>Get help with your next career move.</h2>
+      <p>
+        Discuss skills, interview preparation, career paths and job-search strategies.
+      </p>
+    </div>
+    <button class="primary" data-page="chat">Start a conversation</button>
+  </section>
+</main>
+
+<main id="jobs" class="page wrap section">
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="/videos/jobs-video.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-overlay"></div>
+  </div>
+
+  <p class="eyebrow">FIND YOUR NEXT OPPORTUNITY</p>
+  <h1>Explore Jobs</h1>
+  <p class="muted">Search opportunities by job title, company, skill and city.</p>
+
+  <div class="filters">
+    <input id="jobQuery" placeholder="Job title, company or skill" aria-label="Search jobs">
+    <input id="jobCity" placeholder="Location" aria-label="Job location">
+
+    <select id="jobType" aria-label="Job type">
+      <option value="">All job types</option>
+      <option>Fresher</option>
+      <option>Experienced</option>
+      <option>Internship</option>
+    </select>
+
+    <select id="jobSort" aria-label="Sort jobs">
+      <option value="default">Sort: Default</option>
+      <option value="match">Sort: Resume Match %</option>
+      <option value="salary">Sort: Salary Disclosed</option>
+      <option value="newest">Sort: Newest</option>
+    </select>
+
+    <button class="outline clear-button" id="clearJobs">Clear</button>
+  </div>
+
+  <p id="jobCount" class="muted" aria-live="polite"></p>
+  <div id="jobList" class="job-grid"></div>
+</main>
+
+<main id="companies" class="page wrap section">
+  <p class="eyebrow">EMPLOYERS</p>
+  <h1>Explore Companies</h1>
+
+  <input id="companyQuery" class="search-wide"
+    placeholder="Search company, industry or role"
+    aria-label="Search companies">
+
+  <p id="companyCount" class="muted"></p>
+  <div id="companyList" class="company-grid"></div>
+</main>
+
+<main id="auth" class="page auth-page">
+  <section class="auth-card">
+    <p class="eyebrow">CARRERNOVA AI ACCOUNT</p>
+    <h1 id="authHeading">Welcome back</h1>
+
+    <div class="tabs">
+      <button id="registerTab" type="button">Register</button>
+      <button id="loginTab" type="button" class="active">Login</button>
+    </div>
+
+    <form id="registerForm" class="hidden">
+      <label>
+        Full name
+        <input name="fullName" autocomplete="name" required
+          placeholder="Your full name">
+      </label>
+
+      <label>
+        Email address
+        <input name="email" type="email" autocomplete="email" required
+          placeholder="you@example.com">
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" autocomplete="new-password"
+          minlength="8" required placeholder="At least 8 characters">
+      </label>
+
+      <label>
+        Account type
+        <select name="role">
+          <option value="applicant">Applicant</option>
+          <option value="employer">Employer</option>
+        </select>
+      </label>
+
+      <button class="primary full" type="submit">Create account</button>
+    </form>
+
+    <form id="loginForm">
+      <label>
+        Email address
+        <input name="email" type="email" autocomplete="email"
+          required placeholder="you@example.com">
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password"
+          autocomplete="current-password" required placeholder="Your password">
+      </label>
+
+      <button class="primary full" type="submit">Login</button>
+    </form>
+
+    <p id="authMessage" class="notice" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<main id="chat" class="page wrap section chat-page">
+  <div class="chat-heading">
+    <div>
+      <p class="eyebrow">CARRERNOVA AI</p>
+      <h1>AI Career Chat</h1>
+      <p class="muted">
+        Ask about career paths, programming, interview preparation,
+        skills and job searches.
+      </p>
+    </div>
+
+    <button id="clearChatBtn" class="outline" type="button">New chat</button>
+  </div>
+
+  <section class="chat-shell" aria-label="AI career chat">
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <div class="chat-message assistant">
+        <div class="message-avatar">AI</div>
+        <div class="message-content">
+          <strong>CarrerNova AI</strong>
+          <p>
+            Hello! I'm your career assistant. Ask me about programming,
+            interviews, career development or finding job opportunities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-composer">
+      <textarea id="chatInput" rows="1" maxlength="4000"
+        placeholder="Message CarrerNova AI..."
+        aria-label="Your message"></textarea>
+
+      <button id="sendChatBtn" class="primary send-button"
+        type="submit" aria-label="Send message">Send</button>
+    </form>
+
+    <p class="chat-disclaimer">
+      AI responses can contain mistakes. Verify important job and career information.
+    </p>
+  </section>
+</main>
+
+<main id="profile" class="page wrap section">
+  <p class="eyebrow">YOUR ACCOUNT</p>
+  <h1>My Profile</h1>
+
+  <section class="profile-card">
+    <div class="profile-large-avatar" id="profilePageAvatar">U</div>
+    <div>
+      <h2 id="profilePageName">User</h2>
+      <p id="profilePageEmail" class="muted"></p>
+      <span id="profilePageRole" class="role-chip"></span>
+    </div>
+  </section>
+
+  <section id="applicantProfileSection" class="feature-card">
+    <h2>Career &amp; Skills Profile</h2>
+    <p class="muted">
+      Save your skills and details to enable automatic job skill matching and tailored AI cover letters.
+    </p>
+
+    <form id="profileForm" class="feature-form">
+      <div class="form-grid">
+        <label>
+          Career Level
+          <select name="careerType" id="profileCareerType">
+            <option value="Fresher">Fresher</option>
+            <option value="Experienced">Experienced</option>
+          </select>
+        </label>
+
+        <label>
+          Education
+          <input name="education" id="profileEducation" placeholder="e.g. B.E. Computer Science">
+        </label>
+
+        <label>
+          Graduation Year
+          <input name="graduationYear" id="profileGraduationYear" type="number" min="1980" max="2035" placeholder="e.g. 2026">
+        </label>
+
+        <label>
+          Current / Target Designation
+          <input name="designation" id="profileDesignation" placeholder="e.g. Full Stack Developer">
+        </label>
+
+        <label>
+          Years of Experience
+          <input name="experienceYears" id="profileExperienceYears" type="number" min="0" max="50" step="0.5" placeholder="0">
+        </label>
+
+        <label>
+          Previous / Current Company
+          <input name="previousCompany" id="profilePreviousCompany" placeholder="Optional">
+        </label>
+      </div>
+
+      <label>
+        Skills (comma-separated)
+        <input name="skills" id="profileSkills" placeholder="e.g. Java, Python, React, Node.js, MongoDB, SQL">
+      </label>
+
+      <label>
+        Key Projects &amp; Summary
+        <textarea name="projects" id="profileProjects" rows="3" placeholder="Briefly describe your top projects or experience"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button class="primary" type="submit" id="saveProfileBtn">Save Profile</button>
+        <span id="profileMessage" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<main id="resume" class="page wrap section">
+  <p class="eyebrow">AI RESUME ANALYZER</p>
+  <h1>Resume Analysis &amp; Job Matching</h1>
+  <p class="muted">
+    Upload your PDF resume (max 8 MB) to extract skills, get AI feedback, and see your match score across jobs.
+  </p>
+
+  <section class="feature-card">
+    <form id="resumeForm" class="resume-upload-form">
+      <input type="file" id="resumeFile" name="resume" accept=".pdf,application/pdf" required>
+      <button class="primary" type="submit" id="analyzeResumeBtn">Analyze Resume with AI</button>
+    </form>
+    <p id="resumeMessage" class="notice" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="resumeResult"></div>
+</main>
+
+<main id="saved" class="page wrap section">
+  <p class="eyebrow">BOOKMARKS</p>
+  <h1>Saved Jobs</h1>
+  <p class="muted">Jobs you saved to review or apply for later.</p>
+
+  <div id="savedJobsList" class="job-grid">
+    <p class="muted">Log in as an applicant to view your saved jobs.</p>
+  </div>
+</main>
+
+<main id="applications" class="page wrap section">
+  <p class="eyebrow">YOUR ACTIVITY</p>
+  <h1>My Applications</h1>
+
+  <div id="applicationsList" class="application-list">
+    <p class="muted">Log in as an applicant to view your applications.</p>
+  </div>
+</main>
+
+<main id="employer" class="page wrap section">
+  <p class="eyebrow">EMPLOYER HUB</p>
+  <h1>Employer Dashboard</h1>
+  <p class="muted">Post new job openings and review candidate applications with skill match scores.</p>
+
+  <div class="employer-layout">
+    <section class="feature-card">
+      <h2>Post a New Job</h2>
+      <form id="postJobForm" class="feature-form">
+        <div class="form-grid">
+          <label>
+            Job Role *
+            <input name="role" required placeholder="e.g. Software Developer">
+          </label>
+          <label>
+            Company Name *
+            <input name="companyName" required placeholder="e.g. TechNova India">
+          </label>
+          <label>
+            Location
+            <input name="location" placeholder="e.g. Bengaluru">
+          </label>
+          <label>
+            Job Type
+            <select name="jobType">
+              <option value="Fresher">Fresher</option>
+              <option value="Experienced">Experienced</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </label>
+          <label>
+            Salary
+            <input name="salary" placeholder="e.g. ₹6,00,000 - ₹9,00,000">
+          </label>
+          <label>
+            Vacancies
+            <input name="vacancies" type="number" min="1" value="1">
+          </label>
+        </div>
+
+        <label>
+          Required Skills (comma-separated)
+          <input name="skills" placeholder="e.g. JavaScript, Node.js, MongoDB, React">
+        </label>
+
+        <label>
+          Job Description
+          <textarea name="description" rows="3" placeholder="Responsibilities, qualifications, and team details"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="primary" type="submit" id="postJobBtn">Post Job</button>
+          <span id="postJobMessage" class="notice" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="feature-card">
+      <h2>My Posted Jobs</h2>
+      <div id="employerJobsList" class="application-list">
+        <p class="muted">Loading your posted jobs...</p>
+      </div>
+    </section>
+
+    <section class="feature-card">
+      <h2>Candidate Applications</h2>
+      <div id="employerApplicationsList" class="application-list">
+        <p class="muted">Loading applications...</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="settings" class="page wrap section">
+  <p class="eyebrow">ACCOUNT</p>
+  <h1>Account Settings</h1>
+
+  <section class="profile-card">
+    <div>
+      <strong id="settingsName">User</strong>
+      <p id="settingsEmail" class="muted"></p>
+      <p id="settingsRole" class="muted"></p>
+    </div>
+  </section>
+
+  <section class="feature-card">
+    <h2>Change Password</h2>
+    <form id="changePasswordForm" class="feature-form">
+      <div class="form-grid">
+        <label>
+          Current Password
+          <input type="password" name="currentPassword" required autocomplete="current-password">
+        </label>
+        <label>
+          New Password
+          <input type="password" name="newPassword" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        </label>
+        <label>
+          Confirm New Password
+          <input type="password" name="confirmPassword" required minlength="8" autocomplete="new-password">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="primary" type="submit" id="changePasswordBtn">Update Password</button>
+        <span id="passwordMessage" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <p id="modalEyebrow" class="eyebrow">CARRERNOVA AI</p>
+        <h2 id="modalTitle">Details</h2>
+      </div>
+      <button type="button" id="closeModalBtn" class="outline small" aria-label="Close modal">Close</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <b>CarrerNova AI</b>
+    <span>AI-assisted career discovery and job matching</span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
